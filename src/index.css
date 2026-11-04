@@ -1,0 +1,81 @@
+@import "katex/dist/katex.min.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222 47% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+    --primary: 224 76% 40%;
+    --primary-foreground: 0 0% 100%;
+    --primary-soft: 224 76% 96%;
+    --secondary: 220 14% 96%;
+    --secondary-foreground: 222 47% 11%;
+    --muted: 220 14% 96%;
+    --muted-foreground: 220 9% 46%;
+    --accent: 220 14% 94%;
+    --accent-foreground: 222 47% 11%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 220 13% 91%;
+    --input: 220 13% 88%;
+    --ring: 224 76% 40%;
+    --radius: 0.6rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "cv11", "ss01";
+  }
+}
+
+@layer components {
+  /* Konten soal dari editor / spreadsheet */
+  .rich-text {
+    @apply text-[0.95rem] leading-relaxed;
+  }
+  .rich-text p {
+    @apply my-2 first:mt-0 last:mb-0;
+  }
+  .rich-text ul {
+    @apply my-2 list-disc pl-5;
+  }
+  .rich-text ol {
+    @apply my-2 list-decimal pl-5;
+  }
+  .rich-text blockquote {
+    @apply my-2 border-l-4 border-border pl-3 text-muted-foreground;
+  }
+  .rich-text img {
+    @apply my-2 max-h-80 rounded-md border object-contain;
+  }
+  .rich-text a {
+    @apply text-primary underline underline-offset-2;
+  }
+
+  .katex-display {
+    @apply my-2 overflow-x-auto overflow-y-hidden py-1;
+  }
+}
+
+/* Editor Tiptap */
+.tiptap {
+  @apply min-h-[140px] px-3 py-2 text-sm outline-none;
+}
+.tiptap:focus {
+  @apply outline-none;
+}
+.tiptap p.is-editor-empty:first-child::before {
+  @apply pointer-events-none float-left h-0 text-muted-foreground;
+  content: attr(data-placeholder);
+}
